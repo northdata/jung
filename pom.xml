@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.northdata.jung</groupId>
   <artifactId>jung-parent</artifactId>
-  <version>2.2.1-SNAPSHOT</version>
+  <version>3.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>JUNG (parent metadata project)</name>
   <url>http://jrtom.github.io/jung/</url>
@@ -22,7 +22,7 @@
   </scm>
   <description>
     JUNG the Java Universal Network/Graph Framework--is a software
-    library that provides a common and extendible language for the
+    library that provides a common and extensible language for the
     modeling, analysis, and visualization of data that can be
     represented as a graph or network. It is written in Java, which
     allows JUNG-based applications to make use of the extensive
@@ -63,23 +63,24 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <java.source>1.6</java.source>
-    <java.target>1.6</java.target>
+    <java.version>1.8</java.version>
 
-    <!-- TODO(cgruber): Audit and update dependencies, particularly google deps. -->
-    <junit.version>4.12</junit.version>
-    <guava.version>19.0</guava.version>
-    
+    <junit.version>4.13.1</junit.version>
+    <truth.version>1.4.2</truth.version>
+    <guava.version>32.0.0-jre</guava.version>
+    <google-java-format.version>1.15.0</google-java-format.version>
+
     <cobertura.plugin.version>2.7</cobertura.plugin.version>
     <compiler.plugin.version>3.5.1</compiler.plugin.version>
     <gpg.plugin.version>1.6</gpg.plugin.version>
     <jar.plugin.version>2.6</jar.plugin.version>
     <javadoc.plugin.version>2.10.4</javadoc.plugin.version>
     <jxr.plugin.version>2.5</jxr.plugin.version>
-    <pmd.plugin.version>3.6</pmd.plugin.version>
+    <pmd.plugin.version>3.8</pmd.plugin.version>
     <release.plugin.version>2.5.3</release.plugin.version>
+    <source.plugin.version>3.0.1</source.plugin.version>
+    <spotless.plugin.version>2.29.0</spotless.plugin.version>
     <surefire.plugin.version>2.19.1</surefire.plugin.version>
-    <source.plugin.version>3.0.1</source.plugin.version>    
   </properties>
   <developers>
     <developer>
@@ -87,8 +88,6 @@
       <name>Joshua</name>
       <email>joshua.omadadhain+maven@gmail.com</email>
       <url>https://sites.google.com/site/joshuaomadadhain</url>
-      <organization>Google</organization>
-      <organizationUrl>http://www.google.com</organizationUrl>
       <timezone>-8</timezone>
       <roles>
         <role>Owner</role>
@@ -99,8 +98,6 @@
       <id>offkey</id>
       <name>Danyel</name>
       <email>offkey@sf.net</email>
-      <organization>Microsoft Research</organization>
-      <organizationUrl>http://research.microsoft.com</organizationUrl>
       <timezone>-8</timezone>
       <roles>
         <role>Owner</role>
@@ -127,6 +124,16 @@
         <version>${junit.version}</version>
       </dependency>
       <dependency>
+        <groupId>com.google.truth</groupId>
+        <artifactId>truth</artifactId>
+        <version>${truth.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava-testlib</artifactId>
+        <version>${guava.version}</version>
+      </dependency>
+      <dependency>
         <groupId>com.google.guava</groupId>
         <artifactId>guava</artifactId>
         <version>${guava.version}</version>
@@ -134,25 +141,26 @@
     </dependencies>
   </dependencyManagement>
   <build>
+    <defaultGoal>clean verify</defaultGoal>
     <pluginManagement>
       <plugins>
         <plugin>
           <artifactId>maven-compiler-plugin</artifactId>
           <version>${compiler.plugin.version}</version>
           <configuration>
-            <source>${java.source}</source>
-            <target>${java.target}</target>
+            <source>${java.version}</source>
+            <target>${java.version}</target>
           </configuration>
         </plugin>
         <plugin>
-          <artifactId>maven-jar-plugin</artifactId>
-          <version>${jar.plugin.version}</version>
+          <artifactId>maven-surefire-plugin</artifactId>
           <configuration>
-            <archive>
-              <manifest>
-                <addClasspath>true</addClasspath>
-              </manifest>
-            </archive>
+            <includes>
+              <include>**/Test*.java</include>
+              <include>**/*Test.java</include>
+              <include>**/*Tests.java</include>
+              <include>**/*TestCase.java</include>
+            </includes>
           </configuration>
         </plugin>
         <plugin>
@@ -189,8 +197,29 @@
 					<goals>deploy</goals>
 				</configuration>
 			</plugin>
-		</plugins>
-    
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <version>${spotless.plugin.version}</version>
+        <configuration>
+          <java>
+            <googleJavaFormat>
+              <version>${google-java-format.version}</version>
+            </googleJavaFormat>
+            <!-- TODO: Add a <licenseHeader> configuration to make all license headers in source
+                 files consistent -->
+          </java>
+        </configuration>
+        <executions>
+          <execution>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
   </build>
   <reporting>
     <plugins>
@@ -201,8 +230,7 @@
         <configuration>
           <aggregate>true</aggregate>
           <links>
-            <link>http://docs.oracle.com/javaee/6/api/</link>
-            <link>http://docs.oracle.com/javase/6/docs/api/</link>
+            <link>http://docs.oracle.com/javase/8/docs/api/</link>
           </links>
         </configuration>
       </plugin>
@@ -219,7 +247,7 @@
         <artifactId>maven-pmd-plugin</artifactId>
         <version>${pmd.plugin.version}</version>
         <configuration>
-          <targetJdk>${java.target}</targetJdk>
+          <targetJdk>${java.version}</targetJdk>
           <linkXref>true</linkXref>
         </configuration>
       </plugin>

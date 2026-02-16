@@ -4,7 +4,7 @@
   <parent>
     <groupId>com.northdata.jung</groupId>
     <artifactId>jung-parent</artifactId>
-    <version>2.2.1-SNAPSHOT</version>
+    <version>3.0-SNAPSHOT</version>
   </parent>
   <artifactId>jung-samples</artifactId>
   <name>JUNG - Samples</name>
@@ -12,8 +12,21 @@
     Sample programs using JUNG. Nearly all JUNG capabilities are demonstrated here.
     Please study the source code for these examples prior to asking how to do something.
   </description>
-
+  <properties>
+    <version.slf4j>1.7.25</version.slf4j>
+    <version.logback>1.5.25</version.logback>
+  </properties>
   <dependencies>
+    <dependency>
+      <groupId>ch.qos.logback</groupId>
+      <artifactId>logback-classic</artifactId>
+      <version>${version.logback}</version>
+    </dependency>
+    <dependency>
+      <groupId>ch.qos.logback</groupId>
+      <artifactId>logback-core</artifactId>
+      <version>${version.logback}</version>
+    </dependency>
     <dependency>
       <groupId>com.northdata.jung</groupId>
       <artifactId>jung-api</artifactId>
@@ -48,7 +61,7 @@
         <configuration>
           <archive>
             <manifest>
-              <mainClass>edu.uci.ics.jung.samples.VertexImageShaperDemo</mainClass>
+              <mainClass>edu.uci.ics.jung.samples.NodeImageShaperDemo</mainClass>
               <addClasspath>true</addClasspath>
             </manifest>
           </archive>

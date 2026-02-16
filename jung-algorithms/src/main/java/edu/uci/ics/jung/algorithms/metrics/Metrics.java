@@ -1,74 +1,91 @@
 /**
- * Copyright (c) 2008, The JUNG Authors 
+ * Copyright (c) 2008, The JUNG Authors
  *
- * All rights reserved.
+ * <p>All rights reserved.
  *
- * This software is open-source under the BSD license; see either
- * "license.txt" or
- * https://github.com/jrtom/jung/blob/master/LICENSE for a description.
- * Created on Jun 7, 2008
- * 
+ * <p>This software is open-source under the BSD license; see either "license.txt" or
+ * https://github.com/jrtom/jung/blob/master/LICENSE for a description. Created on Jun 7, 2008
  */
 package edu.uci.ics.jung.algorithms.metrics;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import static com.google.common.collect.Sets.difference;
 
-import edu.uci.ics.jung.graph.Graph;
+import com.google.common.collect.ImmutableMap;
+import com.google.common.graph.Graph;
+import java.util.Set;
+import java.util.function.BiFunction;
 
-/**
- * A class consisting of static methods for calculating graph metrics.
- */
-public class Metrics 
-{
-    /**
-     * Returns a <code>Map</code> of vertices to their clustering coefficients.
-     * The clustering coefficient cc(v) of a vertex v is defined as follows:
-     * <ul>
-     * <li><code>degree(v) == {0,1}</code>: 0
-     * <li><code>degree(v) == n, n &gt;= 2</code>: given S, the set of neighbors
-     * of <code>v</code>: cc(v) = (the sum over all w in S of the number of 
-     * other elements of w that are neighbors of w) / ((|S| * (|S| - 1) / 2).
-     * Less formally, the fraction of <code>v</code>'s neighbors that are also
-     * neighbors of each other. 
-     * </ul>
-     * <p><b>Note</b>: This algorithm treats its argument as an undirected graph;
-     * edge direction is ignored. 
-     * @param graph the graph whose clustering coefficients are to be calculated
-     * @param <V> the vertex type
-     * @param <E> the edge type
-     * @return the clustering coefficient for each vertex
-     * @see "The structure and function of complex networks, M.E.J. Newman, aps.arxiv.org/abs/cond-mat/0303516"
-     */
-    public static <V,E> Map<V, Double> clusteringCoefficients(Graph<V,E> graph)
-    {
-        Map<V,Double> coefficients = new HashMap<V,Double>();
-        
-        for (V v : graph.getVertices())
-        {
-            int n = graph.getNeighborCount(v);
-            if (n < 2)
-                coefficients.put(v, new Double(0));
-            else
-            {
-                // how many of v's neighbors are connected to each other?
-                ArrayList<V> neighbors = new ArrayList<V>(graph.getNeighbors(v));
-                double edge_count = 0;
-                for (int i = 0; i < n; i++)
-                {
-                    V w = neighbors.get(i);
-                    for (int j = i+1; j < n; j++ )
-                    {
-                        V x = neighbors.get(j);
-                        edge_count += graph.isNeighbor(w, x) ? 1 : 0;
-                    }
-                }
-                double possible_edges = (n * (n - 1))/2.0;
-                coefficients.put(v, new Double(edge_count / possible_edges));
+/** A class consisting of static methods for calculating graph metrics. */
+public class Metrics {
+  /**
+   * Returns a {@code Map} of nodes to their clustering coefficients. The clustering coefficient of
+   * a node {@code v} is defined as the number of {@code v}'s neighbors that are also neighbors of
+   * each other, divided by the maximum possible number of such mutual neighbors. Formally, given
+   * {@code N(v)} as the neighbors of {@code v} and |N(v)| as the size of {@code N(v)} (also known
+   * as the degree of {@code v}):
+   *
+   * <ul>
+   *   <li>{@code degree(v) < 2} 0 or 1: 0
+   *   <li>{@code degree(v) >= 2}: (sum_{w in N(v)} sum_{x in N(w)} {@code
+   *       graph.hasEdgeConnecting(w,x) ? 1 : 0}) / ((|N(v)| * (|N(v)| - 1) / 2).
+   * </ul>
+   *
+   * <p><b>Note</b>: This algorithm treats its argument as an undirected graph; edge direction is
+   * ignored.
+   *
+   * @param graph the graph whose clustering coefficients are to be calculated
+   * @param <N> the node type
+   * @return the clustering coefficient for each node
+   * @see "The structure and function of complex networks, M.E.J. Newman,
+   *     aps.arxiv.org/abs/cond-mat/0303516"
+   */
+  public static <N> ImmutableMap<N, Double> clusteringCoefficients(Graph<N> graph) {
+    ImmutableMap.Builder<N, Double> coefficients = ImmutableMap.builder();
+
+    for (N v : graph.nodes()) {
+      int n = graph.degree(v);
+      if (n < 2) {
+        coefficients.put(v, new Double(0));
+      } else {
+        int edgeCount = 0;
+        for (N w : difference(graph.adjacentNodes(v), Set.of(v))) {
+          for (N x : difference(graph.adjacentNodes(v), Set.of(w))) {
+            if (graph.adjacentNodes(x).contains(w)) {
+              edgeCount++;
             }
+          }
         }
-        
-        return coefficients;
+        double possible_edges = (n * (n - 1)) / 2.0;
+        coefficients.put(v, new Double(edgeCount / possible_edges));
+      }
     }
+
+    return coefficients.build();
+  }
+
+  /**
+   * Returns an instance of {@code StructuralHoles} with the specified edge weight {@code
+   * BiFunction}.
+   */
+  public static <N> StructuralHoles<N> structuralHoles(
+      Graph<N> graph, BiFunction<N, N, ? extends Number> edgeWeights) {
+    // TODO(jrtom): consider adding an overload that takes a Function<EndpointPair<N>, Number>
+    // instead
+    return new StructuralHoles<N>(graph, edgeWeights);
+  }
+
+  /**
+   * Returns an array whose ith element (for i in [1,16]) is the number of occurrences of the
+   * corresponding triad type in {@code graph}. (The 0th element is not meaningful; this array is
+   * effectively 1-based.)
+   *
+   * <p>See {@link TriadicCensus} for more information.
+   *
+   * @param graph the graph whose properties are being measured
+   * @param <N> the node type
+   * @return an array encoding the number of occurrences of each triad type
+   */
+  public static <N> long[] triadicCensus(Graph<N> graph) {
+    return TriadicCensus.getCounts(graph);
+  }
 }

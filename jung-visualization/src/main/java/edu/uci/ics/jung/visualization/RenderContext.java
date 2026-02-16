@@ -1,210 +1,198 @@
 package edu.uci.ics.jung.visualization;
 
+import com.google.common.graph.Network;
+import edu.uci.ics.jung.visualization.layout.NetworkElementAccessor;
+import edu.uci.ics.jung.visualization.picking.PickedState;
+import edu.uci.ics.jung.visualization.renderers.EdgeLabelRenderer;
+import edu.uci.ics.jung.visualization.renderers.NodeLabelRenderer;
+import edu.uci.ics.jung.visualization.transform.shape.GraphicsDecorator;
+import edu.uci.ics.jung.visualization.util.Context;
+import edu.uci.ics.jung.visualization.util.EdgeIndexFunction;
 import java.awt.BasicStroke;
 import java.awt.Font;
 import java.awt.Paint;
 import java.awt.Shape;
 import java.awt.Stroke;
-
+import java.util.function.Function;
+import java.util.function.Predicate;
 import javax.swing.CellRendererPane;
 import javax.swing.Icon;
 import javax.swing.JComponent;
 
-import com.google.common.base.Function;
-import com.google.common.base.Predicate;
+public interface RenderContext<N, E> {
 
-import edu.uci.ics.jung.algorithms.layout.GraphElementAccessor;
-import edu.uci.ics.jung.graph.Graph;
-import edu.uci.ics.jung.graph.util.Context;
-import edu.uci.ics.jung.graph.util.EdgeIndexFunction;
-import edu.uci.ics.jung.graph.util.EdgeType;
-import edu.uci.ics.jung.visualization.picking.PickedState;
-import edu.uci.ics.jung.visualization.renderers.EdgeLabelRenderer;
-import edu.uci.ics.jung.visualization.renderers.VertexLabelRenderer;
-import edu.uci.ics.jung.visualization.transform.shape.GraphicsDecorator;
+  float[] dotting = {1.0f, 3.0f};
+  float[] dashing = {5.0f};
 
-public interface RenderContext<V, E> {
+  /**
+   * A stroke for a dotted line: 1 pixel width, round caps, round joins, and an array of {1.0f,
+   * 3.0f}.
+   */
+  Stroke DOTTED =
+      new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1.0f, dotting, 0f);
 
-    float[] dotting = {1.0f, 3.0f};
-    float[] dashing = {5.0f};
+  /**
+   * A stroke for a dashed line: 1 pixel width, square caps, beveled joins, and an array of {5.0f}.
+   */
+  Stroke DASHED =
+      new BasicStroke(1.0f, BasicStroke.CAP_SQUARE, BasicStroke.JOIN_BEVEL, 1.0f, dashing, 0f);
 
-    /**
-     * A stroke for a dotted line: 1 pixel width, round caps, round joins, and an 
-     * array of {1.0f, 3.0f}.
-     */
-    Stroke DOTTED = new BasicStroke(1.0f,
-            BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1.0f, dotting, 0f);
+  /** Specifies the offset for the edge labels. */
+  int LABEL_OFFSET = 10;
 
-    /**
-     * A stroke for a dashed line: 1 pixel width, square caps, beveled joins, and an
-     * array of {5.0f}.
-     */
-    Stroke DASHED = new BasicStroke(1.0f,
-            BasicStroke.CAP_SQUARE, BasicStroke.JOIN_BEVEL, 1.0f, dashing, 0f);
+  int getLabelOffset();
 
-    /**
-     * Specifies the offset for the edge labels.
-     */
-    int LABEL_OFFSET = 10;
+  void setLabelOffset(int labelOffset);
 
-    int getLabelOffset();
-    
-    void setLabelOffset(int labelOffset);
-    
-    float getArrowPlacementTolerance();
+  float getArrowPlacementTolerance();
 
-    void setArrowPlacementTolerance(float arrow_placement_tolerance);
+  void setArrowPlacementTolerance(float arrow_placement_tolerance);
 
-    Function<? super Context<Graph<V,E>,E>,Shape> getEdgeArrowTransformer();
+  Shape getEdgeArrow();
 
-    void setEdgeArrowTransformer(Function<? super Context<Graph<V,E>,E>,Shape> edgeArrowTransformer);
+  void setEdgeArrow(Shape shape);
 
-    Predicate<Context<Graph<V,E>,E>> getEdgeArrowPredicate() ;
+  boolean renderEdgeArrow();
 
-    void setEdgeArrowPredicate(Predicate<Context<Graph<V,E>,E>> edgeArrowPredicate);
+  void setRenderEdgeArrow(boolean render);
 
-    Function<? super E,Font> getEdgeFontTransformer();
+  Function<? super E, Font> getEdgeFontFunction();
 
-    void setEdgeFontTransformer(Function<? super E,Font> edgeFontTransformer);
+  void setEdgeFontFunction(Function<? super E, Font> edgeFontFunction);
 
-    Predicate<Context<Graph<V,E>,E>> getEdgeIncludePredicate();
+  Predicate<E> getEdgeIncludePredicate();
 
-    void setEdgeIncludePredicate(Predicate<Context<Graph<V,E>,E>> edgeIncludePredicate);
+  void setEdgeIncludePredicate(Predicate<E> edgeIncludePredicate);
 
-    Function<? super Context<Graph<V,E>,E>,Number> getEdgeLabelClosenessTransformer();
+  public float getEdgeLabelCloseness();
 
-    void setEdgeLabelClosenessTransformer(
-    		Function<? super Context<Graph<V,E>,E>,Number> edgeLabelClosenessTransformer);
+  public void setEdgeLabelCloseness(float closeness);
 
-    EdgeLabelRenderer getEdgeLabelRenderer();
+  EdgeLabelRenderer getEdgeLabelRenderer();
 
-    void setEdgeLabelRenderer(EdgeLabelRenderer edgeLabelRenderer);
+  void setEdgeLabelRenderer(EdgeLabelRenderer edgeLabelRenderer);
 
-    Function<? super E,Paint> getEdgeFillPaintTransformer();
+  Function<? super E, Paint> getEdgeFillPaintFunction();
 
-    void setEdgeFillPaintTransformer(Function<? super E,Paint> edgePaintTransformer);
+  void setEdgeFillPaintFunction(Function<? super E, Paint> edgePaintFunction);
 
-    Function<? super E,Paint> getEdgeDrawPaintTransformer();
+  Function<? super E, Paint> getEdgeDrawPaintFunction();
 
-    void setEdgeDrawPaintTransformer(Function<? super E,Paint> edgeDrawPaintTransformer);
+  void setEdgeDrawPaintFunction(Function<? super E, Paint> edgeDrawPaintFunction);
 
-    Function<? super E,Paint> getArrowDrawPaintTransformer();
+  Function<? super E, Paint> getArrowDrawPaintFunction();
 
-    void setArrowDrawPaintTransformer(Function<? super E,Paint> arrowDrawPaintTransformer);
+  void setArrowDrawPaintFunction(Function<? super E, Paint> arrowDrawPaintFunction);
 
-    Function<? super E,Paint> getArrowFillPaintTransformer();
+  Function<? super E, Paint> getArrowFillPaintFunction();
 
-    void setArrowFillPaintTransformer(Function<? super E,Paint> arrowFillPaintTransformer);
+  void setArrowFillPaintFunction(Function<? super E, Paint> arrowFillPaintFunction);
 
-    Function<? super E, Shape> getEdgeShapeTransformer();
+  Function<Context<Network<N, E>, E>, Shape> getEdgeShapeFunction();
 
-    void setEdgeShapeTransformer(Function<? super E, Shape> edgeShapeTransformer);
+  void setEdgeShapeFunction(Function<Context<Network<N, E>, E>, Shape> edgeShapeFunction);
 
-    Function<? super E,String> getEdgeLabelTransformer();
+  Function<? super E, String> getEdgeLabelFunction();
 
-    void setEdgeLabelTransformer(Function<? super E,String> edgeStringer);
+  void setEdgeLabelFunction(Function<? super E, String> edgeStringer);
 
-    Function<? super E,Stroke> getEdgeStrokeTransformer();
+  Function<? super E, Stroke> edgeStrokeFunction();
 
-    void setEdgeStrokeTransformer(Function<? super E,Stroke> edgeStrokeTransformer);
-    
-    Function<? super E,Stroke> getEdgeArrowStrokeTransformer();
+  void setEdgeStrokeFunction(Function<? super E, Stroke> edgeStrokeFunction);
 
-    void setEdgeArrowStrokeTransformer(Function<? super E,Stroke> edgeArrowStrokeTransformer);
-    
-    GraphicsDecorator getGraphicsContext();
-    
-    void setGraphicsContext(GraphicsDecorator graphicsContext);
+  Function<? super E, Stroke> getEdgeArrowStrokeFunction();
 
-    EdgeIndexFunction<V, E> getParallelEdgeIndexFunction();
+  void setEdgeArrowStrokeFunction(Function<? super E, Stroke> edgeArrowStrokeFunction);
 
-    void setParallelEdgeIndexFunction(
-            EdgeIndexFunction<V, E> parallelEdgeIndexFunction);
+  GraphicsDecorator getGraphicsContext();
 
-    PickedState<E> getPickedEdgeState();
+  void setGraphicsContext(GraphicsDecorator graphicsContext);
 
-    void setPickedEdgeState(PickedState<E> pickedEdgeState);
+  EdgeIndexFunction<N, E> getParallelEdgeIndexFunction();
 
-    PickedState<V> getPickedVertexState();
+  void setParallelEdgeIndexFunction(EdgeIndexFunction<N, E> parallelEdgeIndexFunction);
 
-    void setPickedVertexState(PickedState<V> pickedVertexState);
+  PickedState<E> getPickedEdgeState();
 
-    CellRendererPane getRendererPane();
+  void setPickedEdgeState(PickedState<E> pickedEdgeState);
 
-    void setRendererPane(CellRendererPane rendererPane);
+  PickedState<N> getPickedNodeState();
 
-    JComponent getScreenDevice();
+  void setPickedNodeState(PickedState<N> pickedNodeState);
 
-    void setScreenDevice(JComponent screenDevice);
+  CellRendererPane getRendererPane();
 
-    Function<? super V,Font> getVertexFontTransformer();
+  void setRendererPane(CellRendererPane rendererPane);
 
-    void setVertexFontTransformer(Function<? super V,Font> vertexFontTransformer);
+  JComponent getScreenDevice();
 
-    Function<? super V,Icon> getVertexIconTransformer();
+  void setScreenDevice(JComponent screenDevice);
 
-    void setVertexIconTransformer(Function<? super V,Icon> vertexIconTransformer);
+  Function<? super N, Font> getNodeFontFunction();
 
-    Predicate<Context<Graph<V,E>,V>> getVertexIncludePredicate();
+  void setNodeFontFunction(Function<? super N, Font> nodeFontFunction);
 
-    void setVertexIncludePredicate(Predicate<Context<Graph<V,E>,V>> vertexIncludePredicate);
+  Function<N, Icon> getNodeIconFunction();
 
-    VertexLabelRenderer getVertexLabelRenderer();
+  void setNodeIconFunction(Function<N, Icon> nodeIconFunction);
 
-    void setVertexLabelRenderer(VertexLabelRenderer vertexLabelRenderer);
+  Predicate<N> getNodeIncludePredicate();
 
-    Function<? super V,Paint> getVertexFillPaintTransformer();
+  void setNodeIncludePredicate(Predicate<N> nodeIncludePredicate);
 
-    void setVertexFillPaintTransformer(Function<? super V,Paint> vertexFillPaintTransformer);
+  NodeLabelRenderer getNodeLabelRenderer();
 
-    Function<? super V,Paint> getVertexDrawPaintTransformer();
+  void setNodeLabelRenderer(NodeLabelRenderer nodeLabelRenderer);
 
-    void setVertexDrawPaintTransformer(Function<? super V,Paint> vertexDrawPaintTransformer);
+  Function<? super N, Paint> getNodeFillPaintFunction();
 
-    Function<? super V,Shape> getVertexShapeTransformer();
+  void setNodeFillPaintFunction(Function<? super N, Paint> nodeFillPaintFunction);
 
-    void setVertexShapeTransformer(Function<? super V,Shape> vertexShapeTransformer);
+  Function<? super N, Paint> getNodeDrawPaintFunction();
 
-    Function<? super V,String> getVertexLabelTransformer();
+  void setNodeDrawPaintFunction(Function<? super N, Paint> nodeDrawPaintFunction);
 
-    void setVertexLabelTransformer(Function<? super V,String> vertexStringer);
+  Function<? super N, Shape> getNodeShapeFunction();
 
-    Function<? super V,Stroke> getVertexStrokeTransformer();
+  void setNodeShapeFunction(Function<? super N, Shape> nodeShapeFunction);
 
-    void setVertexStrokeTransformer(Function<? super V,Stroke> vertexStrokeTransformer);
+  Function<? super N, String> getNodeLabelFunction();
 
-    class DirectedEdgeArrowPredicate<V,E> 
-    	implements Predicate<Context<Graph<V,E>,E>> {
+  void setNodeLabelFunction(Function<? super N, String> nodeStringer);
 
-        public boolean apply(Context<Graph<V,E>,E> c) {
-            return c.graph.getEdgeType(c.element) == EdgeType.DIRECTED;
-        }
-        
+  Function<? super N, Paint> getNodeLabelDrawPaintFunction();
+
+  void setNodeLabelDrawPaintFunction(Function<? super N, Paint> nodeLabelDrawPaintFunction);
+
+  Function<? super N, Stroke> getNodeStrokeFunction();
+
+  void setNodeStrokeFunction(Function<? super N, Stroke> nodeStrokeFunction);
+
+  class DirectedEdgeArrowPredicate implements Predicate<Network<?, ?>> {
+
+    public boolean test(Network<?, ?> graph) {
+      return graph.isDirected();
     }
-    
-    class UndirectedEdgeArrowPredicate<V,E> 
-    	implements Predicate<Context<Graph<V,E>,E>> {
-    	//extends AbstractGraphPredicate<V,E> {
+  }
 
-        public boolean apply(Context<Graph<V,E>,E> c) {
-            return c.graph.getEdgeType(c.element) == EdgeType.UNDIRECTED;
-        }
-        
+  class UndirectedEdgeArrowPredicate implements Predicate<Network<?, ?>> {
+
+    public boolean test(Network<?, ?> graph) {
+      return !graph.isDirected();
     }
-    
-    MultiLayerTransformer getMultiLayerTransformer();
-    
-    void setMultiLayerTransformer(MultiLayerTransformer basicTransformer);
-    
-	/**
-	 * @return the pickSupport
-	 */
-	GraphElementAccessor<V, E> getPickSupport();
+  }
 
-	/**
-	 * @param pickSupport the pickSupport to set
-	 */
-	void setPickSupport(GraphElementAccessor<V, E> pickSupport);
-	
+  MultiLayerTransformer getMultiLayerTransformer();
 
+  void setMultiLayerTransformer(MultiLayerTransformer basicTransformer);
+
+  /**
+   * @return the pickSupport
+   */
+  NetworkElementAccessor<N, E> getPickSupport();
+
+  /**
+   * @param pickSupport the pickSupport to set
+   */
+  void setPickSupport(NetworkElementAccessor<N, E> pickSupport);
 }
