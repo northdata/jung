@@ -32,6 +32,7 @@ public class ParserContext<G extends MutableNetwork<N, E>, N, E> {
   private final Function<GraphMetadata, G> graphTransformer;
   private final Function<NodeMetadata, N> nodeTransformer;
   private final Function<EdgeMetadata, E> edgeTransformer;
+
   //    private final Function<HyperEdgeMetadata, E> hyperEdgeTransformer;
 
   public ParserContext(

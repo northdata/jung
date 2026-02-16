@@ -68,7 +68,7 @@
     <junit.version>4.13.1</junit.version>
     <truth.version>1.4.2</truth.version>
     <guava.version>32.0.0-jre</guava.version>
-    <google-java-format.version>1.15.0</google-java-format.version>
+    <google-java-format.version>1.28.0</google-java-format.version>
 
     <cobertura.plugin.version>2.7</cobertura.plugin.version>
     <compiler.plugin.version>3.5.1</compiler.plugin.version>
@@ -79,7 +79,7 @@
     <pmd.plugin.version>3.8</pmd.plugin.version>
     <release.plugin.version>2.5.3</release.plugin.version>
     <source.plugin.version>3.0.1</source.plugin.version>
-    <spotless.plugin.version>2.29.0</spotless.plugin.version>
+    <spotless.plugin.version>3.2.1</spotless.plugin.version>
     <surefire.plugin.version>2.19.1</surefire.plugin.version>
   </properties>
   <developers>

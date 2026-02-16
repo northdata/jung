@@ -14,6 +14,7 @@ public class DummyGraphObjectBase {
       return NetworkBuilder.undirected().allowsParallelEdges(false).allowsSelfLoops(true).build();
     }
   }
+
   //    public static class UndirectedSparseGraphFactory implements Function<GraphMetadata,
   // Hypergraph<DummyNode, DummyEdge>> {
   //
