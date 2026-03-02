@@ -14,7 +14,7 @@ package edu.uci.ics.jung.graph;
 import com.google.common.graph.MutableGraph;
 
 /**
- * A subtype of CTree<N> that permits
+ * A subtype of CTree&lt;N&gt; that permits
  *
  * @author joshua
  * @param <N>

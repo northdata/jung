@@ -18,31 +18,31 @@ public class VerticalEdgeNodeComparator<T> implements Comparator<Node<T>> {
    *
    * <p>
    *
-   * <p>In the foregoing description, the notation <tt>sgn(</tt><i>expression</i><tt>)</tt>
+   * <p>In the foregoing description, the notation <code>sgn(</code><i>expression</i><code>)</code>
    * designates the mathematical <i>signum</i> function, which is defined to return one of
-   * <tt>-1</tt>, <tt>0</tt>, or <tt>1</tt> according to whether the value of <i>expression</i> is
+   * <code>-1</code>, <code>0</code>, or <code>1</code> according to whether the value of <i>expression</i> is
    * negative, zero or positive.
    *
    * <p>
    *
-   * <p>The implementor must ensure that <tt>sgn(compare(x, y)) == -sgn(compare(y, x))</tt> for all
-   * <tt>x</tt> and <tt>y</tt>. (This implies that <tt>compare(x, y)</tt> must throw an exception if
-   * and only if <tt>compare(y, x)</tt> throws an exception.)
+   * <p>The implementor must ensure that <code>sgn(compare(x, y)) == -sgn(compare(y, x))</code> for all
+   * <code>x</code> and <code>y</code>. (This implies that <code>compare(x, y)</code> must throw an exception if
+   * and only if <code>compare(y, x)</code> throws an exception.)
    *
    * <p>
    *
-   * <p>The implementor must also ensure that the relation is transitive: <tt>((compare(x, y)&gt;0)
-   * &amp;&amp; (compare(y, z)&gt;0))</tt> implies <tt>compare(x, z)&gt;0</tt>.
+   * <p>The implementor must also ensure that the relation is transitive: <code>((compare(x, y)&gt;0)
+   * &amp;&amp; (compare(y, z)&gt;0))</code> implies <code>compare(x, z)&gt;0</code>.
    *
    * <p>
    *
-   * <p>Finally, the implementor must ensure that <tt>compare(x, y)==0</tt> implies that
-   * <tt>sgn(compare(x, z))==sgn(compare(y, z))</tt> for all <tt>z</tt>.
+   * <p>Finally, the implementor must ensure that <code>compare(x, y)==0</code> implies that
+   * <code>sgn(compare(x, z))==sgn(compare(y, z))</code> for all <code>z</code>.
    *
    * <p>
    *
-   * <p>It is generally the case, but <i>not</i> strictly required that <tt>(compare(x, y)==0) ==
-   * (x.equals(y))</tt>. Generally speaking, any comparator that violates this condition should
+   * <p>It is generally the case, but <i>not</i> strictly required that <code>(compare(x, y)==0) ==
+   * (x.equals(y))</code>. Generally speaking, any comparator that violates this condition should
    * clearly indicate this fact. The recommended language is "Note: this comparator imposes
    * orderings that are inconsistent with equals."
    *

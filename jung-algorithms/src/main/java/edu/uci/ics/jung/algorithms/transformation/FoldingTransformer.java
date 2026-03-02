@@ -54,7 +54,6 @@ public class FoldingTransformer<N, E> {
    * <p>This function will not create self-loops.
    *
    * @param <N> node type
-   * @param <E> input edge type
    * @param g input graph
    * @param nodes input node set
    */
@@ -91,7 +90,6 @@ public class FoldingTransformer<N, E> {
    * <p>This function will not create self-loops.
    *
    * @param <N> node type
-   * @param <E> input edge type
    * @param g input graph
    * @param nodes input node set
    */
