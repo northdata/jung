@@ -19,25 +19,26 @@ public class HorizontalEdgeNodeComparator<T> implements Comparator<Node<T>> {
    * <p>
    *
    * <p>In the foregoing description, the notation <code>sgn(</code><i>expression</i><code>)</code>
-   * designates the mathematical <i>signum</i> function, which is defined to return one of
-   * <code>-1</code>, <code>0</code>, or <code>1</code> according to whether the value of <i>expression</i> is
-   * negative, zero or positive.
+   * designates the mathematical <i>signum</i> function, which is defined to return one of <code>-1
+   * </code>, <code>0</code>, or <code>1</code> according to whether the value of <i>expression</i>
+   * is negative, zero or positive.
    *
    * <p>
    *
-   * <p>The implementor must ensure that <code>sgn(compare(x, y)) == -sgn(compare(y, x))</code> for all
-   * <code>x</code> and <code>y</code>. (This implies that <code>compare(x, y)</code> must throw an exception if
-   * and only if <code>compare(y, x)</code> throws an exception.)
+   * <p>The implementor must ensure that <code>sgn(compare(x, y)) == -sgn(compare(y, x))</code> for
+   * all <code>x</code> and <code>y</code>. (This implies that <code>compare(x, y)</code> must throw
+   * an exception if and only if <code>compare(y, x)</code> throws an exception.)
    *
    * <p>
    *
-   * <p>The implementor must also ensure that the relation is transitive: <code>((compare(x, y)&gt;0)
+   * <p>The implementor must also ensure that the relation is transitive: <code>
+   * ((compare(x, y)&gt;0)
    * &amp;&amp; (compare(y, z)&gt;0))</code> implies <code>compare(x, z)&gt;0</code>.
    *
    * <p>
    *
-   * <p>Finally, the implementor must ensure that <code>compare(x, y)==0</code> implies that
-   * <code>sgn(compare(x, z))==sgn(compare(y, z))</code> for all <code>z</code>.
+   * <p>Finally, the implementor must ensure that <code>compare(x, y)==0</code> implies that <code>
+   * sgn(compare(x, z))==sgn(compare(y, z))</code> for all <code>z</code>.
    *
    * <p>
    *

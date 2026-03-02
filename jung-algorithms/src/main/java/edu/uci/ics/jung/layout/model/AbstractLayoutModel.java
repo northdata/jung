@@ -37,9 +37,7 @@ public abstract class AbstractLayoutModel<N>
   protected Graph<N> graph;
   protected VisRunnable visRunnable;
 
-  /**
-   * relaxing true is this layout model is being accessed by a running relaxer
-   */
+  /** relaxing true is this layout model is being accessed by a running relaxer */
   protected boolean relaxing;
 
   protected CompletableFuture theFuture;

@@ -24,23 +24,21 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 /**
- * Graph generator that adds edges to an existing graph so as to give it small world properties.
- * To create a small-world graph based on a 2D lattice, use {@code Lattice2DGenerator}:
+ * Graph generator that adds edges to an existing graph so as to give it small world properties. To
+ * create a small-world graph based on a 2D lattice, use {@code Lattice2DGenerator}:
  *
  * <pre>{@code
- *   Lattice2DGenerator<N, E> latticeGenerator = new Lattice2DGenerator(rowCount, colCount, false);
- *   MutableNetwork<N, E> network = latticeGenerator.generateNetwork(true, nodeSupplier, edgeSupplier);
- *   KleinbergSmallWorldGenerator<N, E> generator =
- *       KleinbergSmallWorldGenerator.builder().connectionCount(3).build();
- *   generator.addSmallWorldConnections(network, latticeGenerator.distance(network.asGraph()), edgeSupplier);
- * }
- * </pre>
+ * Lattice2DGenerator<N, E> latticeGenerator = new Lattice2DGenerator(rowCount, colCount, false);
+ * MutableNetwork<N, E> network = latticeGenerator.generateNetwork(true, nodeSupplier, edgeSupplier);
+ * KleinbergSmallWorldGenerator<N, E> generator =
+ *     KleinbergSmallWorldGenerator.builder().connectionCount(3).build();
+ * generator.addSmallWorldConnections(network, latticeGenerator.distance(network.asGraph()), edgeSupplier);
+ * }</pre>
  *
- * The underlying model is an mxn (optionally toroidal) lattice. Each node u
- * has four local connections, one to each of its neighbors, and
- * in addition 1+ long range connections to some node v where v is chosen randomly according to
- * probability proportional to d^-alpha where d is the lattice distance between u and v and alpha
- * is the clustering exponent.
+ * The underlying model is an mxn (optionally toroidal) lattice. Each node u has four local
+ * connections, one to each of its neighbors, and in addition 1+ long range connections to some node
+ * v where v is chosen randomly according to probability proportional to d^-alpha where d is the
+ * lattice distance between u and v and alpha is the clustering exponent.
  *
  * @see "Navigation in a small world J. Kleinberg, Nature 406(2000), 845."
  * @author Joshua O'Madadhain
