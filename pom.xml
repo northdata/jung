@@ -10,7 +10,7 @@
 
   <groupId>com.northdata.jung</groupId>
   <artifactId>jung-parent</artifactId>
-  <version>3.0.0</version>
+  <version>3.0.1-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>JUNG (parent metadata project)</name>
   <url>http://jrtom.github.io/jung/</url>
